@@ -1,0 +1,508 @@
+{
+  "scenario": "SC-004: Rollback restores the balance once for the original RRN",
+  "startedAt": "2026-11-29T20:16:03.971677Z",
+  "orderSeed": 7,
+  "calls": [
+    {
+      "method": "POST",
+      "request": {
+        "bin": "400000",
+        "initialBalance": 10000,
+        "monthlyLimit": 500000,
+        "currencyCode": "643",
+        "cardholderName": "NIKITA KAPUSTKIN",
+        "dailyLimit": 50000
+      },
+      "path": "/api/cards",
+      "response": {
+        "id": "9223af0c-6f9d-429e-b31a-ed5b35d601a9",
+        "pan": "4000007459069099",
+        "bin": "400000",
+        "cardholderName": "NIKITA KAPUSTKIN",
+        "expiryDate": "2029-11",
+        "status": "ACTIVE",
+        "currencyCode": "643",
+        "dailyLimit": 50000,
+        "monthlyLimit": 500000,
+        "availableBalance": 10000,
+        "issuerId": "ISS001",
+        "createdAt": "2026-11-29T20:16:04.244961625Z"
+      },
+      "httpStatus": 201
+    },
+    {
+      "method": "POST",
+      "request": {
+        "mti": "0100",
+        "stan": "957984",
+        "pan": "4000007459069099",
+        "processingCode": "000000",
+        "amount": 1500,
+        "currencyCode": "643",
+        "transmissionDateTime": "2026-11-29T20:16:04.503688Z",
+        "terminalId": "08ECBFDF",
+        "terminalType": "POS",
+        "merchantId": "51FE845168C6499",
+        "mcc": "5411",
+        "acquirerId": "ACQ001"
+      },
+      "path": "/api/transactions",
+      "response": {
+        "mti": "0100",
+        "stan": "957984",
+        "rrn": "633300000001",
+        "authCode": "HHYSVK",
+        "responseCode": "00",
+        "status": "APPROVED",
+        "declineReason": null,
+        "processingTimeMs": 991
+      },
+      "httpStatus": 200
+    },
+    {
+      "method": "POST",
+      "request": {
+        "amount": 1500,
+        "rrn": "633300000001",
+        "pan": "4000007459069099"
+      },
+      "path": "/api/cards/4000007459069099/rollback",
+      "response": {
+        "id": "9223af0c-6f9d-429e-b31a-ed5b35d601a9",
+        "pan": "4000007459069099",
+        "bin": "400000",
+        "cardholderName": "NIKITA KAPUSTKIN",
+        "expiryDate": "2029-11",
+        "status": "ACTIVE",
+        "currencyCode": "643",
+        "dailyLimit": 50000,
+        "monthlyLimit": 500000,
+        "availableBalance": 10000,
+        "issuerId": "ISS001",
+        "createdAt": "2026-11-29T20:16:04.244962Z"
+      },
+      "httpStatus": 200
+    },
+    {
+      "method": "POST",
+      "request": {
+        "amount": 1500,
+        "rrn": "633300000001",
+        "pan": "4000007459069099"
+      },
+      "path": "/api/cards/4000007459069099/rollback",
+      "response": {
+        "id": "9223af0c-6f9d-429e-b31a-ed5b35d601a9",
+        "pan": "4000007459069099",
+        "bin": "400000",
+        "cardholderName": "NIKITA KAPUSTKIN",
+        "expiryDate": "2029-11",
+        "status": "ACTIVE",
+        "currencyCode": "643",
+        "dailyLimit": 50000,
+        "monthlyLimit": 500000,
+        "availableBalance": 11500,
+        "issuerId": "ISS001",
+        "createdAt": "2026-11-29T20:16:04.244962Z"
+      },
+      "httpStatus": 200
+    }
+  ],
+  "pan": "4000007459069099",
+  "initial": {
+    "observedAt": "2026-11-29T20:16:04.392233Z",
+    "cards": [
+      {
+        "id": "9223af0c-6f9d-429e-b31a-ed5b35d601a9",
+        "pan": "4000007459069099",
+        "bin": "400000",
+        "cardholder_name": "NIKITA KAPUSTKIN",
+        "expiry_date": "1129",
+        "status": "ACTIVE",
+        "currency_code": "643",
+        "daily_limit": 50000,
+        "monthly_limit": 500000,
+        "available_balance": 10000,
+        "issuer_id": "ISS001",
+        "created_at": "2026-11-29 20:16:04.244962"
+      }
+    ],
+    "limit_usage": [],
+    "reservations": [],
+    "reservation_rollbacks": [],
+    "transactions": [],
+    "notifications": [],
+    "outbox": []
+  },
+  "transactionSearch": {
+    "body": {
+      "total": 1,
+      "transactions": [
+        {
+          "id": "3e0dfeef-06ce-4e9c-ad5d-f99573af2ecd",
+          "mti": "0100",
+          "stan": "957984",
+          "rrn": "633300000001",
+          "pan": "4000007459069099",
+          "processingCode": "000000",
+          "amount": 1500,
+          "currencyCode": "643",
+          "terminalId": "08ECBFDF",
+          "terminalType": "POS",
+          "merchantId": "51FE845168C6499",
+          "mcc": "5411",
+          "acquirerId": "ACQ001",
+          "issuerId": "ISS001",
+          "acquiringFee": null,
+          "status": "APPROVED",
+          "declineReason": null,
+          "authCode": "HHYSVK",
+          "processingTimeMs": 991,
+          "transmissionDateTime": "2026-11-29T20:16:04.503688Z",
+          "createdAt": "2026-11-29T20:16:06.476840Z"
+        }
+      ]
+    },
+    "httpStatus": 200
+  },
+  "beforeRollback": {
+    "observedAt": "2026-11-29T20:16:10.032188Z",
+    "cards": [
+      {
+        "id": "9223af0c-6f9d-429e-b31a-ed5b35d601a9",
+        "pan": "4000007459069099",
+        "bin": "400000",
+        "cardholder_name": "NIKITA KAPUSTKIN",
+        "expiry_date": "1129",
+        "status": "ACTIVE",
+        "currency_code": "643",
+        "daily_limit": 50000,
+        "monthly_limit": 500000,
+        "available_balance": 8500,
+        "issuer_id": "ISS001",
+        "created_at": "2026-11-29 20:16:04.244962"
+      }
+    ],
+    "limit_usage": [
+      {
+        "id": "7d8cb75a-59f8-4172-8c6f-e00440b58a7b",
+        "daily_amount": 1500.0,
+        "monthly_amount": 1500.0,
+        "pan": "4000007459069099",
+        "updated_at": "2026-11-29 23:16:05.444073",
+        "usage_date": "2026-11-29"
+      }
+    ],
+    "reservations": [
+      {
+        "id": "558f80bc-45b0-45aa-a4fa-b6f7271a28ed",
+        "pan": "4000007459069099",
+        "reservation_amount": 1500,
+        "rrn": "633300000001",
+        "status": "RESERVED",
+        "created_at": "2026-11-29 23:16:05.601813",
+        "updated_at": "2026-11-29 23:16:05.601822"
+      }
+    ],
+    "reservation_rollbacks": [],
+    "transactions": [
+      {
+        "id": "3e0dfeef-06ce-4e9c-ad5d-f99573af2ecd",
+        "mti": "0100",
+        "stan": "957984",
+        "rrn": "633300000001",
+        "pan": "4000007459069099",
+        "processing_code": "000000",
+        "amount": 1500,
+        "currency_code": "643",
+        "terminal_id": "08ECBFDF",
+        "terminal_type": "POS",
+        "merchant_id": "51FE845168C6499",
+        "mcc": "5411",
+        "acquirer_id": "ACQ001",
+        "issuer_id": "ISS001",
+        "acquiring_fee": null,
+        "status": "APPROVED",
+        "decline_reason": null,
+        "auth_code": "HHYSVK",
+        "processing_time_ms": 991,
+        "transmission_date_time": "2026-11-29 23:16:04.503688",
+        "created_at": "2026-11-29 23:16:06.47684"
+      }
+    ],
+    "notifications": [
+      {
+        "id": "cb23c03b-ec53-4adf-89b6-ac4b9f94aa6d",
+        "event_type": "CardServiceReserveEvent",
+        "routing_key": "card.CardServiceReserveEvent",
+        "payload": "{\"pan\": \"4000007459069099\", \"rrn\": \"633300000001\", \"amount\": 1500}",
+        "received_at": "2026-11-29 23:16:09.287393"
+      }
+    ],
+    "outbox": [
+      {
+        "id": "a57ff9f9-91e8-437f-abe8-6edfb320779b",
+        "event_type": "CardServiceReserveEvent",
+        "payload": "{\"type\":\"CARD_SERVICE_RESERVE\",\"pan\":\"4000007459069099\",\"rrn\":\"633300000001\",\"amount\":1500}",
+        "created_at": "2026-11-29 20:16:05.651604",
+        "processed_at": "2026-11-29 23:16:09.199818",
+        "retry_count": 0,
+        "last_error": null,
+        "status": "PROCESSED"
+      }
+    ]
+  },
+  "afterFirstRollback": {
+    "observedAt": "2026-11-29T20:16:12.771604Z",
+    "cards": [
+      {
+        "id": "9223af0c-6f9d-429e-b31a-ed5b35d601a9",
+        "pan": "4000007459069099",
+        "bin": "400000",
+        "cardholder_name": "NIKITA KAPUSTKIN",
+        "expiry_date": "1129",
+        "status": "ACTIVE",
+        "currency_code": "643",
+        "daily_limit": 50000,
+        "monthly_limit": 500000,
+        "available_balance": 10000,
+        "issuer_id": "ISS001",
+        "created_at": "2026-11-29 20:16:04.244962"
+      }
+    ],
+    "limit_usage": [
+      {
+        "id": "7d8cb75a-59f8-4172-8c6f-e00440b58a7b",
+        "daily_amount": 1500.0,
+        "monthly_amount": 1500.0,
+        "pan": "4000007459069099",
+        "updated_at": "2026-11-29 23:16:05.444073",
+        "usage_date": "2026-11-29"
+      }
+    ],
+    "reservations": [
+      {
+        "id": "558f80bc-45b0-45aa-a4fa-b6f7271a28ed",
+        "pan": "4000007459069099",
+        "reservation_amount": 1500,
+        "rrn": "633300000001",
+        "status": "ROLLED_BACK",
+        "created_at": "2026-11-29 23:16:05.601813",
+        "updated_at": "2026-11-29 23:16:11.693349"
+      }
+    ],
+    "reservation_rollbacks": [
+      {
+        "id": "edb707ef-d8f0-4a06-980b-16ec5816a8ac",
+        "reservation_id": "558f80bc-45b0-45aa-a4fa-b6f7271a28ed",
+        "pan": "4000007459069099",
+        "rollback_amount": 1500,
+        "rrn": "633300000001",
+        "created_at": "2026-11-29 23:16:05.601813"
+      }
+    ],
+    "transactions": [
+      {
+        "id": "3e0dfeef-06ce-4e9c-ad5d-f99573af2ecd",
+        "mti": "0100",
+        "stan": "957984",
+        "rrn": "633300000001",
+        "pan": "4000007459069099",
+        "processing_code": "000000",
+        "amount": 1500,
+        "currency_code": "643",
+        "terminal_id": "08ECBFDF",
+        "terminal_type": "POS",
+        "merchant_id": "51FE845168C6499",
+        "mcc": "5411",
+        "acquirer_id": "ACQ001",
+        "issuer_id": "ISS001",
+        "acquiring_fee": null,
+        "status": "APPROVED",
+        "decline_reason": null,
+        "auth_code": "HHYSVK",
+        "processing_time_ms": 991,
+        "transmission_date_time": "2026-11-29 23:16:04.503688",
+        "created_at": "2026-11-29 23:16:06.47684"
+      }
+    ],
+    "notifications": [
+      {
+        "id": "cb23c03b-ec53-4adf-89b6-ac4b9f94aa6d",
+        "event_type": "CardServiceReserveEvent",
+        "routing_key": "card.CardServiceReserveEvent",
+        "payload": "{\"pan\": \"4000007459069099\", \"rrn\": \"633300000001\", \"amount\": 1500}",
+        "received_at": "2026-11-29 23:16:09.287393"
+      },
+      {
+        "id": "380ee7a6-332a-472f-8aba-769d884bc65a",
+        "event_type": "CardServiceRollbackEvent",
+        "routing_key": "card.CardServiceRollbackEvent",
+        "payload": "{\"pan\": \"4000007459069099\", \"rrn\": \"633300000001\", \"amount\": 1500}",
+        "received_at": "2026-11-29 23:16:12.482038"
+      }
+    ],
+    "outbox": [
+      {
+        "id": "a57ff9f9-91e8-437f-abe8-6edfb320779b",
+        "event_type": "CardServiceReserveEvent",
+        "payload": "{\"type\":\"CARD_SERVICE_RESERVE\",\"pan\":\"4000007459069099\",\"rrn\":\"633300000001\",\"amount\":1500}",
+        "created_at": "2026-11-29 20:16:05.651604",
+        "processed_at": "2026-11-29 23:16:09.199818",
+        "retry_count": 0,
+        "last_error": null,
+        "status": "PROCESSED"
+      },
+      {
+        "id": "00361794-6b17-4680-9ce8-ba1ea7f91bd0",
+        "event_type": "CardServiceRollbackEvent",
+        "payload": "{\"type\":\"CARD_SERVICE_ROLLBACK\",\"pan\":\"4000007459069099\",\"rrn\":\"633300000001\",\"amount\":1500}",
+        "created_at": "2026-11-29 20:16:11.697185",
+        "processed_at": "2026-11-29 23:16:12.3415",
+        "retry_count": 0,
+        "last_error": null,
+        "status": "PROCESSED"
+      }
+    ]
+  },
+  "final": {
+    "observedAt": "2026-11-29T20:16:13.898383Z",
+    "cards": [
+      {
+        "id": "9223af0c-6f9d-429e-b31a-ed5b35d601a9",
+        "pan": "4000007459069099",
+        "bin": "400000",
+        "cardholder_name": "NIKITA KAPUSTKIN",
+        "expiry_date": "1129",
+        "status": "ACTIVE",
+        "currency_code": "643",
+        "daily_limit": 50000,
+        "monthly_limit": 500000,
+        "available_balance": 11500,
+        "issuer_id": "ISS001",
+        "created_at": "2026-11-29 20:16:04.244962"
+      }
+    ],
+    "limit_usage": [
+      {
+        "id": "7d8cb75a-59f8-4172-8c6f-e00440b58a7b",
+        "daily_amount": 1500.0,
+        "monthly_amount": 1500.0,
+        "pan": "4000007459069099",
+        "updated_at": "2026-11-29 23:16:05.444073",
+        "usage_date": "2026-11-29"
+      }
+    ],
+    "reservations": [
+      {
+        "id": "558f80bc-45b0-45aa-a4fa-b6f7271a28ed",
+        "pan": "4000007459069099",
+        "reservation_amount": 1500,
+        "rrn": "633300000001",
+        "status": "ROLLED_BACK",
+        "created_at": "2026-11-29 23:16:05.601813",
+        "updated_at": "2026-11-29 23:16:13.206825"
+      }
+    ],
+    "reservation_rollbacks": [
+      {
+        "id": "edb707ef-d8f0-4a06-980b-16ec5816a8ac",
+        "reservation_id": "558f80bc-45b0-45aa-a4fa-b6f7271a28ed",
+        "pan": "4000007459069099",
+        "rollback_amount": 1500,
+        "rrn": "633300000001",
+        "created_at": "2026-11-29 23:16:05.601813"
+      },
+      {
+        "id": "f8f9169e-641e-42e9-b342-fa18e20a82fa",
+        "reservation_id": "558f80bc-45b0-45aa-a4fa-b6f7271a28ed",
+        "pan": "4000007459069099",
+        "rollback_amount": 1500,
+        "rrn": "633300000001",
+        "created_at": "2026-11-29 23:16:05.601813"
+      }
+    ],
+    "transactions": [
+      {
+        "id": "3e0dfeef-06ce-4e9c-ad5d-f99573af2ecd",
+        "mti": "0100",
+        "stan": "957984",
+        "rrn": "633300000001",
+        "pan": "4000007459069099",
+        "processing_code": "000000",
+        "amount": 1500,
+        "currency_code": "643",
+        "terminal_id": "08ECBFDF",
+        "terminal_type": "POS",
+        "merchant_id": "51FE845168C6499",
+        "mcc": "5411",
+        "acquirer_id": "ACQ001",
+        "issuer_id": "ISS001",
+        "acquiring_fee": null,
+        "status": "APPROVED",
+        "decline_reason": null,
+        "auth_code": "HHYSVK",
+        "processing_time_ms": 991,
+        "transmission_date_time": "2026-11-29 23:16:04.503688",
+        "created_at": "2026-11-29 23:16:06.47684"
+      }
+    ],
+    "notifications": [
+      {
+        "id": "cb23c03b-ec53-4adf-89b6-ac4b9f94aa6d",
+        "event_type": "CardServiceReserveEvent",
+        "routing_key": "card.CardServiceReserveEvent",
+        "payload": "{\"pan\": \"4000007459069099\", \"rrn\": \"633300000001\", \"amount\": 1500}",
+        "received_at": "2026-11-29 23:16:09.287393"
+      },
+      {
+        "id": "380ee7a6-332a-472f-8aba-769d884bc65a",
+        "event_type": "CardServiceRollbackEvent",
+        "routing_key": "card.CardServiceRollbackEvent",
+        "payload": "{\"pan\": \"4000007459069099\", \"rrn\": \"633300000001\", \"amount\": 1500}",
+        "received_at": "2026-11-29 23:16:12.482038"
+      },
+      {
+        "id": "82b034d4-4b62-4607-8e17-6dd7394bd041",
+        "event_type": "CardServiceRollbackEvent",
+        "routing_key": "card.CardServiceRollbackEvent",
+        "payload": "{\"pan\": \"4000007459069099\", \"rrn\": \"633300000001\", \"amount\": 1500}",
+        "received_at": "2026-11-29 23:16:13.467211"
+      }
+    ],
+    "outbox": [
+      {
+        "id": "a57ff9f9-91e8-437f-abe8-6edfb320779b",
+        "event_type": "CardServiceReserveEvent",
+        "payload": "{\"type\":\"CARD_SERVICE_RESERVE\",\"pan\":\"4000007459069099\",\"rrn\":\"633300000001\",\"amount\":1500}",
+        "created_at": "2026-11-29 20:16:05.651604",
+        "processed_at": "2026-11-29 23:16:09.199818",
+        "retry_count": 0,
+        "last_error": null,
+        "status": "PROCESSED"
+      },
+      {
+        "id": "00361794-6b17-4680-9ce8-ba1ea7f91bd0",
+        "event_type": "CardServiceRollbackEvent",
+        "payload": "{\"type\":\"CARD_SERVICE_ROLLBACK\",\"pan\":\"4000007459069099\",\"rrn\":\"633300000001\",\"amount\":1500}",
+        "created_at": "2026-11-29 20:16:11.697185",
+        "processed_at": "2026-11-29 23:16:12.3415",
+        "retry_count": 0,
+        "last_error": null,
+        "status": "PROCESSED"
+      },
+      {
+        "id": "95061f7d-e141-42fd-9955-f056528cd5b9",
+        "event_type": "CardServiceRollbackEvent",
+        "payload": "{\"type\":\"CARD_SERVICE_ROLLBACK\",\"pan\":\"4000007459069099\",\"rrn\":\"633300000001\",\"amount\":1500}",
+        "created_at": "2026-11-29 20:16:13.208239",
+        "processed_at": "2026-11-29 23:16:13.44349",
+        "retry_count": 0,
+        "last_error": null,
+        "status": "PROCESSED"
+      }
+    ]
+  },
+  "passed": false,
+  "failure": "java.lang.AssertionError: The following asserts failed:\n\tRepeated rollback HTTP status expected [409] but found [200],\n\tAvailable balance expected [1E+4] but found [1.15E+4],\n\tExactly one rollback row expected [1] but found [2],\n\tExactly one rollback event expected [1] but found [2],\n\tExactly one rollback notification expected [1] but found [2]"
+}
