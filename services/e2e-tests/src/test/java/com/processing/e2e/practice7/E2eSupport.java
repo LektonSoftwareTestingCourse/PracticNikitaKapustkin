@@ -24,7 +24,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 final class E2eSupport {
     static final String GATEWAY = System.getProperty("e2e.gateway", "http://localhost:8080");
-    static final String BIN_LOOKUP = System.getProperty("e2e.binLookup", "http://localhost:8096");
+    static final String MERCHANT_ACQUIRER = System.getProperty("e2e.merchantAcquirer", "http://localhost:8084");
     private static final AtomicInteger STAN = new AtomicInteger(ThreadLocalRandom.current().nextInt(1_000_000));
     private static final ObjectMapper JSON = new ObjectMapper().findAndRegisterModules();
 

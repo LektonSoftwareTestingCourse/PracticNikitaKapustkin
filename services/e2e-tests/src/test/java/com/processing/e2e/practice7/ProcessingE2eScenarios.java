@@ -35,7 +35,7 @@ public class ProcessingE2eScenarios {
         RestAssured.config = RestAssured.config().httpClient(HttpClientConfig.httpClientConfig()
                 .setParam("http.connection.timeout", 5_000).setParam("http.socket.timeout", 20_000));
         E2eSupport.waitForHealth(E2eSupport.GATEWAY + "/health");
-        E2eSupport.waitForHealth(E2eSupport.BIN_LOOKUP + "/actuator/health");
+        E2eSupport.waitForHealth(E2eSupport.MERCHANT_ACQUIRER + "/health");
     }
 
     @BeforeMethod
@@ -139,14 +139,14 @@ public class ProcessingE2eScenarios {
         checks.assertAll();
     }
 
-    @Test(description = "SC-005: Purchase completes with correct money and traces while BIN Lookup is stopped")
-    public void unavailableBinLookup() throws IOException, InterruptedException {
+    @Test(description = "SC-005: Purchase completes with correct money and traces while Merchant Acquirer is stopped")
+    public void unavailableMerchantAcquirer() throws IOException, InterruptedException {
         data.createCard(10_000, 50_000);
-        String container = System.getProperty("e2e.binContainer", "smp-bin-lookup");
+        String container = System.getProperty("e2e.merchantContainer", "smp-merchant-acquirer");
         try {
             E2eSupport.docker("stop", "-t", "5", container);
             String running = E2eSupport.docker("inspect", "--format", "{{.State.Running}}", container);
-            data.record("binLookupRunningDuringPurchase", running);
+            data.record("merchantAcquirerRunningDuringPurchase", running);
             assertEquals(running, "false", "Dependency must actually be stopped");
             Map<String, Object> request = data.purchase(1_500);
             Response response = data.post("/api/transactions", request);
@@ -158,7 +158,7 @@ public class ProcessingE2eScenarios {
             checkNotification("CardServiceReserveEvent", response.jsonPath().getString("rrn"), 1_500);
         } finally {
             E2eSupport.docker("start", container);
-            E2eSupport.waitForHealth(E2eSupport.BIN_LOOKUP + "/actuator/health");
+            E2eSupport.waitForHealth(E2eSupport.MERCHANT_ACQUIRER + "/health");
         }
         checks.assertAll();
     }
