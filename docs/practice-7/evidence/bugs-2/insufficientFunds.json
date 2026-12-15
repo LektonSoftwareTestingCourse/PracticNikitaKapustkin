@@ -1,0 +1,288 @@
+{
+  "scenario": "SC-002: Insufficient funds returns 51 without a reservation or limit consumption",
+  "startedAt": "2026-11-29T20:17:00.306374Z",
+  "orderSeed": 42,
+  "calls": [
+    {
+      "httpStatus": 201,
+      "response": {
+        "id": "5f6c7d7e-24c2-405d-89f8-f0bc35851d21",
+        "pan": "4000001747567550",
+        "bin": "400000",
+        "cardholderName": "NIKITA KAPUSTKIN",
+        "expiryDate": "2029-11",
+        "status": "ACTIVE",
+        "currencyCode": "643",
+        "dailyLimit": 50000,
+        "monthlyLimit": 500000,
+        "availableBalance": 1000,
+        "issuerId": "ISS001",
+        "createdAt": "2026-11-29T20:17:00.628930429Z"
+      },
+      "path": "/api/cards",
+      "request": {
+        "bin": "400000",
+        "dailyLimit": 50000,
+        "cardholderName": "NIKITA KAPUSTKIN",
+        "currencyCode": "643",
+        "monthlyLimit": 500000,
+        "initialBalance": 1000
+      },
+      "method": "POST"
+    },
+    {
+      "httpStatus": 200,
+      "response": {
+        "mti": "0100",
+        "stan": "660589",
+        "rrn": null,
+        "authCode": null,
+        "responseCode": "51",
+        "status": "DECLINED",
+        "declineReason": "INSUFFICIENT_FUNDS",
+        "processingTimeMs": 418
+      },
+      "path": "/api/transactions",
+      "request": {
+        "mti": "0100",
+        "stan": "660589",
+        "pan": "4000001747567550",
+        "processingCode": "000000",
+        "amount": 1500,
+        "currencyCode": "643",
+        "transmissionDateTime": "2026-11-29T20:17:01.350177Z",
+        "terminalId": "6F6816CF",
+        "terminalType": "POS",
+        "merchantId": "DFF59F34D8DC4C7",
+        "mcc": "5411",
+        "acquirerId": "ACQ001"
+      },
+      "method": "POST"
+    }
+  ],
+  "pan": "4000001747567550",
+  "initial": {
+    "observedAt": "2026-11-29T20:17:00.863947Z",
+    "cards": [
+      {
+        "id": "5f6c7d7e-24c2-405d-89f8-f0bc35851d21",
+        "pan": "4000001747567550",
+        "bin": "400000",
+        "cardholder_name": "NIKITA KAPUSTKIN",
+        "expiry_date": "1129",
+        "status": "ACTIVE",
+        "currency_code": "643",
+        "daily_limit": 50000,
+        "monthly_limit": 500000,
+        "available_balance": 1000,
+        "issuer_id": "ISS001",
+        "created_at": "2026-11-29 20:17:00.62893"
+      }
+    ],
+    "limit_usage": [],
+    "reservations": [],
+    "reservation_rollbacks": [],
+    "transactions": [],
+    "notifications": [],
+    "outbox": []
+  },
+  "afterDecline": {
+    "observedAt": "2026-11-29T20:17:03.160267Z",
+    "cards": [
+      {
+        "id": "5f6c7d7e-24c2-405d-89f8-f0bc35851d21",
+        "pan": "4000001747567550",
+        "bin": "400000",
+        "cardholder_name": "NIKITA KAPUSTKIN",
+        "expiry_date": "1129",
+        "status": "ACTIVE",
+        "currency_code": "643",
+        "daily_limit": 50000,
+        "monthly_limit": 500000,
+        "available_balance": -500,
+        "issuer_id": "ISS001",
+        "created_at": "2026-11-29 20:17:00.62893"
+      }
+    ],
+    "limit_usage": [
+      {
+        "id": "faa27fb3-67fd-4cc1-bc33-559506e29867",
+        "daily_amount": 1500.0,
+        "monthly_amount": 1500.0,
+        "pan": "4000001747567550",
+        "updated_at": "2026-11-29 23:17:02.318681",
+        "usage_date": "2026-11-29"
+      }
+    ],
+    "reservations": [
+      {
+        "id": "84165c82-a438-4347-b7d1-755eadd2359d",
+        "pan": "4000001747567550",
+        "reservation_amount": 1500,
+        "rrn": "633300000006",
+        "status": "RESERVED",
+        "created_at": "2026-11-29 23:17:02.386096",
+        "updated_at": "2026-11-29 23:17:02.386096"
+      }
+    ],
+    "reservation_rollbacks": [],
+    "transactions": [
+      {
+        "id": "a3071883-e634-40e9-aa65-df0b1473bc7c",
+        "mti": "0100",
+        "stan": "660589",
+        "rrn": null,
+        "pan": "4000001747567550",
+        "processing_code": "000000",
+        "amount": 1500,
+        "currency_code": "643",
+        "terminal_id": "6F6816CF",
+        "terminal_type": "POS",
+        "merchant_id": "DFF59F34D8DC4C7",
+        "mcc": "5411",
+        "acquirer_id": "ACQ001",
+        "issuer_id": "ISS001",
+        "acquiring_fee": null,
+        "status": "DECLINED",
+        "decline_reason": "INSUFFICIENT_FUNDS",
+        "auth_code": null,
+        "processing_time_ms": 418,
+        "transmission_date_time": "2026-11-29 23:17:01.350177",
+        "created_at": "2026-11-29 23:17:02.640219"
+      }
+    ],
+    "notifications": [],
+    "outbox": [
+      {
+        "id": "2e809973-22a8-47d6-a083-6a5301a34d17",
+        "event_type": "CardServiceReserveEvent",
+        "payload": "{\"type\":\"CARD_SERVICE_RESERVE\",\"pan\":\"4000001747567550\",\"rrn\":\"633300000006\",\"amount\":1500}",
+        "created_at": "2026-11-29 20:17:02.396996",
+        "processed_at": null,
+        "retry_count": 0,
+        "last_error": null,
+        "status": "PENDING"
+      }
+    ]
+  },
+  "transactionSearch": {
+    "body": {
+      "total": 1,
+      "transactions": [
+        {
+          "id": "a3071883-e634-40e9-aa65-df0b1473bc7c",
+          "mti": "0100",
+          "stan": "660589",
+          "rrn": null,
+          "pan": "4000001747567550",
+          "processingCode": "000000",
+          "amount": 1500,
+          "currencyCode": "643",
+          "terminalId": "6F6816CF",
+          "terminalType": "POS",
+          "merchantId": "DFF59F34D8DC4C7",
+          "mcc": "5411",
+          "acquirerId": "ACQ001",
+          "issuerId": "ISS001",
+          "acquiringFee": null,
+          "status": "DECLINED",
+          "declineReason": "INSUFFICIENT_FUNDS",
+          "authCode": null,
+          "processingTimeMs": 418,
+          "transmissionDateTime": "2026-11-29T20:17:01.350177Z",
+          "createdAt": "2026-11-29T20:17:02.640219Z"
+        }
+      ]
+    },
+    "httpStatus": 200
+  },
+  "final": {
+    "observedAt": "2026-11-29T20:17:03.903673Z",
+    "cards": [
+      {
+        "id": "5f6c7d7e-24c2-405d-89f8-f0bc35851d21",
+        "pan": "4000001747567550",
+        "bin": "400000",
+        "cardholder_name": "NIKITA KAPUSTKIN",
+        "expiry_date": "1129",
+        "status": "ACTIVE",
+        "currency_code": "643",
+        "daily_limit": 50000,
+        "monthly_limit": 500000,
+        "available_balance": -500,
+        "issuer_id": "ISS001",
+        "created_at": "2026-11-29 20:17:00.62893"
+      }
+    ],
+    "limit_usage": [
+      {
+        "id": "faa27fb3-67fd-4cc1-bc33-559506e29867",
+        "daily_amount": 1500.0,
+        "monthly_amount": 1500.0,
+        "pan": "4000001747567550",
+        "updated_at": "2026-11-29 23:17:02.318681",
+        "usage_date": "2026-11-29"
+      }
+    ],
+    "reservations": [
+      {
+        "id": "84165c82-a438-4347-b7d1-755eadd2359d",
+        "pan": "4000001747567550",
+        "reservation_amount": 1500,
+        "rrn": "633300000006",
+        "status": "RESERVED",
+        "created_at": "2026-11-29 23:17:02.386096",
+        "updated_at": "2026-11-29 23:17:02.386096"
+      }
+    ],
+    "reservation_rollbacks": [],
+    "transactions": [
+      {
+        "id": "a3071883-e634-40e9-aa65-df0b1473bc7c",
+        "mti": "0100",
+        "stan": "660589",
+        "rrn": null,
+        "pan": "4000001747567550",
+        "processing_code": "000000",
+        "amount": 1500,
+        "currency_code": "643",
+        "terminal_id": "6F6816CF",
+        "terminal_type": "POS",
+        "merchant_id": "DFF59F34D8DC4C7",
+        "mcc": "5411",
+        "acquirer_id": "ACQ001",
+        "issuer_id": "ISS001",
+        "acquiring_fee": null,
+        "status": "DECLINED",
+        "decline_reason": "INSUFFICIENT_FUNDS",
+        "auth_code": null,
+        "processing_time_ms": 418,
+        "transmission_date_time": "2026-11-29 23:17:01.350177",
+        "created_at": "2026-11-29 23:17:02.640219"
+      }
+    ],
+    "notifications": [
+      {
+        "id": "e801eb6a-9e91-44f5-b724-c503e0fc1bdb",
+        "event_type": "CardServiceReserveEvent",
+        "routing_key": "card.CardServiceReserveEvent",
+        "payload": "{\"pan\": \"4000001747567550\", \"rrn\": \"633300000006\", \"amount\": 1500}",
+        "received_at": "2026-11-29 23:17:03.396285"
+      }
+    ],
+    "outbox": [
+      {
+        "id": "2e809973-22a8-47d6-a083-6a5301a34d17",
+        "event_type": "CardServiceReserveEvent",
+        "payload": "{\"type\":\"CARD_SERVICE_RESERVE\",\"pan\":\"4000001747567550\",\"rrn\":\"633300000006\",\"amount\":1500}",
+        "created_at": "2026-11-29 20:17:02.396996",
+        "processed_at": "2026-11-29 23:17:03.343087",
+        "retry_count": 0,
+        "last_error": null,
+        "status": "PROCESSED"
+      }
+    ]
+  },
+  "passed": false,
+  "failure": "java.lang.AssertionError: The following asserts failed:\n\tAvailable balance expected [1E+3] but found [-5E+2],\n\tLimit row count expected [0] but found [1],\n\tDaily usage expected [0] but found [1.5E+3],\n\tMonthly usage expected [0] but found [1.5E+3],\n\tReservation count expected [0] but found [1],\n\tReservation status expected [null] but found [RESERVED],\n\tReserved amount expected [0] but found [1.5E+3],\n\tNo reserve event on decline expected [true] but found [false],\n\tNo reserve notification on decline expected [true] but found [false]"
+}
