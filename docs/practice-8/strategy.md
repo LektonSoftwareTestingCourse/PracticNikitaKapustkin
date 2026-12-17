@@ -4,9 +4,9 @@
 
 СМП моделирует карточный платёж от терминала до решения эмитента. В течение семестра я проверял бизнес-правила сервисов по отдельности, затем их взаимодействие через HTTP, PostgreSQL и RabbitMQ. В конце проверил покупку под постоянной нагрузкой.
 
-В [стратегии практики 2](../practice-2/test-strategy.md) приоритет получили баланс, лимиты и решение об авторизации. Теперь для каждой покупки сопоставляю код ответа, изменение баланса и запись в журнале. При одобрении деньги резервируются один раз, при отказе баланс сохраняется. Обе операции должны попасть в журнал. Повтор возврата не должен увеличивать баланс.
+**Отличие от практики 2.** В [практике 2](../practice-2/test-strategy.md) стратегия задавала план проверок и их приоритеты. Стратегия практики 8 оценивает результат этого плана по фактическим данным. Здесь видно, какие требования подтверждены тестами, какие дефекты обнаружены и какие риски остались. Эту оценку подтверждают ссылки на тесты, баг-репорты, прогоны CI и нагрузочный отчёт. Например, для покупки сквозные тесты проверяют код ответа, резерв и запись в журнале. Одновременные покупки на границе дневного лимита остаются отдельным непроверенным сценарием.
 
-На обычной сборке прошли [API-проверки](https://github.com/LektonSoftwareTestingCourse/PracticNikitaKapustkin/actions/runs/46130292501), [интеграционные тесты](https://github.com/LektonSoftwareTestingCourse/PracticNikitaKapustkin/actions/runs/43825785261) и [пять сквозных сценариев](https://github.com/LektonSoftwareTestingCourse/PracticNikitaKapustkin/actions/runs/47084212341). Это прогоны разных практик. По критериям выхода из раздела 2 [тест-плана практики 2](../practice-2/test-plan.md) готовность к выпуску не подтверждена. В частности, API-тест воспроизводит повторное списание при повторе покупки с тем же STAN. Выполнение всех строк обеих моделей PICT также не подтверждено.
+На обычной сборке прошли [API-проверки](https://github.com/LektonSoftwareTestingCourse/PracticNikitaKapustkin/actions/runs/46130292501), [интеграционные тесты](https://github.com/LektonSoftwareTestingCourse/PracticNikitaKapustkin/actions/runs/43825785261) и [пять сквозных сценариев](https://github.com/LektonSoftwareTestingCourse/PracticNikitaKapustkin/actions/runs/47084212341). Готовность к выпуску по разделу 2 [тест-плана практики 2](../practice-2/test-plan.md) не подтверждена, поскольку для обеих моделей PICT нет результатов по каждой строке. API-тест также фиксирует повторное списание при повторе покупки с тем же STAN, которое остаётся риском R1.
 
 ## 2. Карта покрытия
 
@@ -25,7 +25,7 @@
 | Bin Lookup, определение эмитента | | [Маршрутизация BIN][bin] | | | |
 | Terminal Simulator, запуск сценариев | | [Пакетный и непрерывный запуск][terminal] | | | [Непрерывный запуск][load] |
 | Недоступность Merchant Acquirer | [Клиент][merchant] | [Ответ API при недоступности][down] | | [SC-005][sc5] | |
-| Switch, доставка в Transaction Logger | [Публикация][route] | [Повтор сообщения][dedup] | [Доставка][chain], [ошибка сообщения][poison] | [SC-001][sc1], [SC-003][sc3] | [Журнал и очереди][load] |
+| Switch, доставка в Transaction Logger | [Публикация][route] | [Повтор запроса к Logger][dedup] | [Доставка][chain], [ошибка сообщения][poison] | [SC-001][sc1], [SC-003][sc3] | [Журнал и очереди][load] |
 | Notification Service, события резерва и возврата | [Outbox][outbox] | | | [SC-001][sc1], [SC-004][sc4] | |
 | Dashboard, статистика операций | | [Агрегации][dashboard] | | | |
 
@@ -44,7 +44,7 @@
 
 ## 4. Сводка дефектов
 
-В [отчёте по практике 7](../practice-7/e2e-report.md) на учебной сборке с дефектами каждый из трёх отчётов подтверждён дважды на разных картах. Два дефекта получили Critical, один Major. После возврата к обычной сборке прошли все пять сценариев.
+Все три дефекта из [отчёта по практике 7](../practice-7/e2e-report.md) воспроизвелись дважды на разных картах в учебной сборке с дефектами. Два дефекта получили Critical, один Major. После возврата к обычной сборке прошли все пять сценариев.
 
 | Severity | Дефект | Ответ | Данные | Асинхронный след | Статус |
 |---|---|---|---|---|---|
@@ -58,7 +58,7 @@
 
 ### Allure
 
-Для [CI ветки practice-8](../../.github/workflows/ci.yml) настроена сборка общего артефакта `allure-report` из результатов JUnit 5 и TestNG. История предыдущего запуска восстанавливается из кэша ветки и попадает в Trend. В каждом из двух локальных прогонов прошли 321 модульный и 5 сквозных тестов.
+Для [CI ветки practice-8](../../.github/workflows/ci.yml) настроена сборка общего артефакта `allure-report` из результатов JUnit 5 и TestNG. История предыдущего запуска восстанавливается из кэша ветки и попадает в Trend. В опубликованном отчёте Trend содержит две попытки запуска, `CI #19.1` и `CI #19.2`. В каждой прошли 321 модульный и 5 сквозных тестов. [Запуск CI](https://github.com/LektonSoftwareTestingCourse/PracticNikitaKapustkin/actions/runs/50032755595), [артефакт allure-report](https://github.com/LektonSoftwareTestingCourse/PracticNikitaKapustkin/actions/runs/50032755595/artifacts/17106033080).
 
 ![Allure Trend по двум локальным запускам](img/allure.png)
 
@@ -66,13 +66,14 @@
 
 Для каждого сервиса доля равна `covered / (covered + missed)` по корневому счётчику `BRANCH` из `jacoco.xml`. Ссылки в первом столбце открывают раздел Artifacts соответствующего запуска. Имена архивов JaCoCo указаны в заголовках столбцов. Для скачивания архивов GitHub требует вход в аккаунт.
 
-| Запуск CI | Gateway (`jacoco-report-gateway`) | Switch (`jacoco-report-switch`) | Authorization (`jacoco-report-authorization`) | Card Management (`jacoco-report-card-management`) | Terminal Simulator | Merchant Acquirer | Transaction Logger |
+| Запуск CI | Gateway (`jacoco-report-gateway`) | Switch (`jacoco-report-switch`) | Authorization (`jacoco-report-authorization`) | Card Management (`jacoco-report-card-management`) | Terminal Simulator (`jacoco-report-terminal-simulator`) | Merchant Acquirer (`jacoco-report-merchant-acquirer`) | Transaction Logger (`jacoco-report-transaction-logger`) |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | [№14, 28.11](https://github.com/LektonSoftwareTestingCourse/PracticNikitaKapustkin/actions/runs/46130292470#artifacts) | 42,17 % | 90,28 % | 62,04 % | 36,53 % | Нет XML | Нет XML | Нет XML |
 | [№15, 03.12](https://github.com/LektonSoftwareTestingCourse/PracticNikitaKapustkin/actions/runs/47080538496#artifacts) | 42,17 % | 90,28 % | 62,04 % | 36,53 % | Нет XML | Нет XML | Нет XML |
 | [№17, 15.12](https://github.com/LektonSoftwareTestingCourse/PracticNikitaKapustkin/actions/runs/49595828471#artifacts) | 42,17 % | 90,28 % | 62,04 % | 36,53 % | Нет XML | Нет XML | Нет XML |
+| [№19, 17.12](https://github.com/LektonSoftwareTestingCourse/PracticNikitaKapustkin/actions/runs/50032755595#artifacts) | 42,17 % | 90,28 % | 62,04 % | 36,53 % | 0 % | 0 % | 0 % |
 
-В трёх запусках результаты одинаковы. Добавленные E2E работают с отдельными контейнерами, а JaCoCo в этой таблице измеряет JVM модульных тестов. У Card Management закрыто 80 из 219 ветвей, у Gateway 70 из 166. Все 10 ветвей `createFiltersPredicate` и все 8 ветвей `CircuitBreakerFilter.recordStatus` остались непроверенными. У Switch закрыто 65 из 72, но в `AuthorizationClient.rollback` осталась одна непроверенная ветвь из шести. Для платёжного сценария проверка ошибки отката важнее роста процента за счёт вспомогательных методов. В этих запусках для Terminal Simulator, Merchant Acquirer и Transaction Logger XML отсутствует. У первых двух нет модульных тестов, у Logger есть интеграционные `*IT`, которые выполняет отдельный профиль. Текущий workflow формирует XML и для модулей без модульных тестов. При локальной проверке получено 0 из 104 ветвей для Terminal Simulator, 0 из 56 для Merchant Acquirer и 0 из 110 для Transaction Logger.
+У четырёх модулей с историей значения совпадают во всех запусках. Добавленные E2E работают с отдельными контейнерами, а JaCoCo в этой таблице измеряет JVM модульных тестов. У Card Management закрыто 80 из 219 ветвей, у Gateway 70 из 166. Все 10 ветвей `createFiltersPredicate` и все 8 ветвей `CircuitBreakerFilter.recordStatus` остались непроверенными. У Switch закрыто 65 из 72, но в `AuthorizationClient.rollback` осталась одна непроверенная ветвь из шести. Для платёжного сценария проверка ошибки отката важнее роста процента за счёт вспомогательных методов. В первых трёх запусках XML по Terminal Simulator, Merchant Acquirer и Transaction Logger отсутствовали. В запуске №19 отчёты есть по всем семи модулям. У Terminal Simulator, Merchant Acquirer и Transaction Logger под модульными тестами покрыто 0 из 104, 0 из 56 и 0 из 110 ветвей соответственно. Интеграционные тесты Logger выполняются отдельным профилем.
 
 ### Нагрузочный smoke
 
@@ -93,7 +94,7 @@
 1. **R1.** Согласовать ключ идемпотентности покупки и проверить повтор после потери первого ответа. Критерий исправления D-13 состоит в одном резерве и однократном расходе лимита по двум одинаковым запросам.
 2. **R2.** Отправить два возврата одновременно по одному RRN. Проверить одну строку возврата, одно событие и исходный баланс. Это выявит повторное зачисление между чтением и сменой статуса резерва.
 3. **R4.** При остатке лимита 1000 одновременно отправить две покупки по 600 по одной карте. Одно одобрение и один отказ 61 при суммарном расходе 600 подтвердят соблюдение лимита в этом сценарии.
-4. **R5 и R6.** Остановить Logger на ограниченное время при постоянном потоке, затем восстановить его и сопоставить STAN с журналом. Время разгрузки очереди и число пропусков покажут, успевает ли потребитель восстановить историю операций.
+4. **R5.** Остановить Logger на ограниченное время при постоянном потоке, затем восстановить его и сопоставить STAN с журналом. Время разгрузки очереди и число пропусков покажут, успевает ли потребитель восстановить историю операций.
 
 [429]: ../../services/api-tests/src/test/java/com/processing/apitests/transactions/RateLimitApiTest.java
 [valid]: ../../services/gateway/src/test/java/com/processing/gateway/validation/TransactionRequestValidatorTest.java
