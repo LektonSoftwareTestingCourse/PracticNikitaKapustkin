@@ -5,6 +5,7 @@ on:
     branches:
     - practice-7
   workflow_dispatch:
+  workflow_call:
 
 jobs:
   e2e-tests:
@@ -35,6 +36,15 @@ jobs:
       run: >-
         mvn -B -f services/pom.xml -pl e2e-tests -am verify
         -Dtest=ProcessingE2eScenarios -Dsurefire.failIfNoSpecifiedTests=false
+
+    - name: Upload Allure results
+      if: always() && github.ref == 'refs/heads/practice-8'
+      uses: actions/upload-artifact@v4
+      with:
+        name: allure-results-e2e
+        path: services/e2e-tests/target/allure-results/
+        if-no-files-found: error
+        overwrite: true
 
     - name: Stop test stack
       if: always()
